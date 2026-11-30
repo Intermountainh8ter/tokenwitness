@@ -36,6 +36,26 @@ pub struct Capture {
     pub rendering: Rendering,
 }
 
+pub fn sha256_hex(b: &[u8]) -> String {
+    sha_hex(b)
+}
+
+/// Current UTC time as `YYYY-MM-DDTHH:MM:SSZ`.
+pub fn utc_now() -> String {
+    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0);
+    let (days, rem) = (secs.div_euclid(86400), secs.rem_euclid(86400));
+    let z = days + 719468;
+    let era = z.div_euclid(146097);
+    let doe = z.rem_euclid(146097);
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let y = yoe + era * 400 + if m <= 2 { 1 } else { 0 };
+    format!("{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z", rem / 3600, rem % 3600 / 60, rem % 60)
+}
+
 fn sha_hex(b: &[u8]) -> String {
     format!("{:x}", Sha256::digest(b))
 }
@@ -148,3 +168,23 @@ pub fn capture_minijinja(fixture: &Prompt, template_path: &Path) -> anyhow::Resu
 }
 
 pub const MINIJINJA_VERSION: &str = "2";
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn utc_now_shape() {
+        let t = utc_now();
+        assert_eq!(t.len(), 20);
+        assert!(t.ends_with('Z') && &t[10..11] == "T");
+    }
+
+    #[test]
+    fn golden_template_strips_leading_bos_and_adds_one() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let p = Prompt { name: "t".into(), model: "m".into(), messages: vec![crate::Message { role: "user".into(), content: "<s>hi".into() }], add_generation_prompt: false };
+        let c = capture_minijinja(&p, &dir.join("templates/chatml-tools.jinja")).unwrap();
+        assert_eq!(c.rendering.bytes, b"<s><|im_start|>user\nhi<|im_end|>\n");
+    }
+}

@@ -57,6 +57,17 @@ enum Cmd {
         #[arg(long, default_value = "results/report.json")]
         out: PathBuf,
     },
+    /// Render every fixture in a directory with the minijinja capture and score the bytes against golden strings.
+    Golden {
+        #[arg(long)]
+        template: PathBuf,
+        #[arg(long)]
+        fixtures: PathBuf,
+        #[arg(long)]
+        goldens: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+    },
     Version,
 }
 
@@ -144,6 +155,42 @@ fn main() -> anyhow::Result<()> {
             let (a, b) = (readme_text.find(s).ok_or_else(|| anyhow::anyhow!("README lacks {s}"))?, readme_text.find(e).ok_or_else(|| anyhow::anyhow!("README lacks {e}"))?);
             std::fs::write(&readme, format!("{}{}\n{}\n{}", &readme_text[..a], s, t, &readme_text[b..]))?;
             print!("{t}");
+        }
+        Cmd::Golden { template, fixtures, goldens, out } => {
+            let started = std::time::Instant::now();
+            let started_at = tokenwitness::capture::utc_now();
+            let gold: std::collections::BTreeMap<String, String> = serde_json::from_str(&std::fs::read_to_string(&goldens)?)?;
+            let gold_bytes = std::fs::read(&goldens)?;
+            let mut files: Vec<PathBuf> = std::fs::read_dir(&fixtures)?.filter_map(|e| e.ok()).map(|e| e.path()).filter(|p| p.extension().map_or(false, |e| e == "json") && p != &goldens).collect();
+            files.sort();
+            let mut per = Vec::new();
+            for f in &files {
+                let p: Prompt = serde_json::from_str(&std::fs::read_to_string(f)?)?;
+                let c = tokenwitness::capture::capture_minijinja(&p, &template)?;
+                let want = gold.get(&p.name).ok_or_else(|| anyhow::anyhow!("no golden for {}", p.name))?;
+                let g = Rendering { stack: "golden".into(), bytes: want.as_bytes().to_vec() };
+                let d = tokenwitness::diff(&g, &c.rendering);
+                let text = String::from_utf8_lossy(&c.rendering.bytes).to_string();
+                per.push(serde_json::json!({"fixture": p.name, "match": d.identical(), "first_diff": d.first_diff, "len_golden": d.len_a, "len_render": d.len_b, "sha_render": c.sha256, "bos_count": text.matches("<s>").count()}));
+            }
+            let n = per.len();
+            let k = per.iter().filter(|r| r["match"] == true).count();
+            let res = serde_json::json!({
+                "tool": format!("tokenwitness {}", env!("CARGO_PKG_VERSION")),
+                "fixtures": {"n": n, "n_match": k, "golden_match_fraction": if n == 0 { 0.0 } else { k as f64 / n as f64 }, "per_fixture": per},
+                "template_sha256": tokenwitness::capture::sha256_hex(&std::fs::read(&template)?),
+                "goldens_sha256": tokenwitness::capture::sha256_hex(&gold_bytes),
+                "provenance": {
+                    "started_at": started_at, "seeds": [7],
+                    "command": std::env::args().collect::<Vec<_>>().join(" "),
+                    "hardware": "cpu, in-process minijinja 2 render, no GPU",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507", "license": "Apache-2.0"}]
+                }
+            });
+            if let Some(d) = out.parent() { std::fs::create_dir_all(d)?; }
+            std::fs::write(&out, serde_json::to_string_pretty(&res)?)?;
+            println!("{k}/{n} fixtures match their golden bytes");
         }
         Cmd::Version => println!("tokenwitness {}", env!("CARGO_PKG_VERSION")),
     }

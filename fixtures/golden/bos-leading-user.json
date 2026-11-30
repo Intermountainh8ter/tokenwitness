@@ -1,0 +1,11 @@
+{
+ "name": "golden-bos-leading-user",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "<s>hello"
+  }
+ ],
+ "add_generation_prompt": true
+}

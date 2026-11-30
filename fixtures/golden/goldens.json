@@ -1,0 +1,10 @@
+{
+ "golden-bos-leading-system": "<s><|im_start|>system\nBe brief.<|im_end|>\n<|im_start|>user\nhi<|im_end|>\n<|im_start|>assistant\n",
+ "golden-bos-leading-user": "<s><|im_start|>user\nhello<|im_end|>\n<|im_start|>assistant\n",
+ "golden-empty-system": "<s><|im_start|>system\n<|im_end|>\n<|im_start|>user\nhi<|im_end|>\n<|im_start|>assistant\n",
+ "golden-multiturn": "<s><|im_start|>user\na<|im_end|>\n<|im_start|>assistant\nb<|im_end|>\n<|im_start|>user\nc<|im_end|>\n<|im_start|>assistant\nd<|im_end|>\n<|im_start|>user\ne<|im_end|>\n<|im_start|>assistant\n",
+ "golden-no-gen-prompt": "<s><|im_start|>user\nhi<|im_end|>\n",
+ "golden-non-ascii": "<s><|im_start|>user\nnaïve café 日本語 🙂<|im_end|>\n<|im_start|>assistant\n",
+ "golden-toolcall": "<s><|im_start|>system\nYou can call tools.<|im_end|>\n<|im_start|>user\nWeather in Oslo?<|im_end|>\n<|im_start|>assistant\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Oslo\"}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n{\"temp_c\": 3}\n</tool_response><|im_end|>\n<|im_start|>assistant\n",
+ "golden-trailing-whitespace": "<s><|im_start|>user\nhi  \n\n<|im_end|>\n<|im_start|>assistant\nok \n<|im_end|>\n<|im_start|>assistant\n"
+}

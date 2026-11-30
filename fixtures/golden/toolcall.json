@@ -1,0 +1,23 @@
+{
+ "name": "golden-toolcall",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You can call tools."
+  },
+  {
+   "role": "user",
+   "content": "Weather in Oslo?"
+  },
+  {
+   "role": "assistant",
+   "content": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Oslo\"}}\n</tool_call>"
+  },
+  {
+   "role": "tool",
+   "content": "{\"temp_c\": 3}"
+  }
+ ],
+ "add_generation_prompt": true
+}

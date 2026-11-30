@@ -97,3 +97,7 @@ See `docs/PREREGISTRATION.md`.
 ## License
 
 MIT. See `LICENSE`.
+
+## Golden-string check (minijinja, iteration 1184)
+
+`tokenwitness golden` renders each fixture in `fixtures/golden/` with `templates/chatml-tools.jinja` and compares the bytes to hand-written goldens fixed before the run. Result in `results/1184-minijinja-golden.json`: `/fixtures/golden_match_fraction` is 1.0 (8 of 8 fixtures match). This refutes the pre-registered expectation of 0.75 to 0.95: no engine-level difference was found. Messages carry only role and content, so tool-call arguments are literal text and the engine never serialises them; the result says nothing about argument serialisation in other stacks.

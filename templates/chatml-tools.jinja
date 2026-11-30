@@ -1,0 +1,11 @@
+{{- '<s>' -}}
+{%- for m in messages -%}
+{%- set c = m.content -%}
+{%- if loop.first and c.startswith('<s>') -%}{%- set c = c[3:] -%}{%- endif -%}
+{%- if m.role == 'tool' -%}
+{{- '<|im_start|>user\n<tool_response>\n' + c + '\n</tool_response><|im_end|>\n' -}}
+{%- else -%}
+{{- '<|im_start|>' + m.role + '\n' + c + '<|im_end|>\n' -}}
+{%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}{{- '<|im_start|>assistant\n' -}}{%- endif -%}

@@ -1,0 +1,15 @@
+{
+ "name": "golden-empty-system",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "system",
+   "content": ""
+  },
+  {
+   "role": "user",
+   "content": "hi"
+  }
+ ],
+ "add_generation_prompt": true
+}

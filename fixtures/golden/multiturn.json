@@ -1,0 +1,27 @@
+{
+ "name": "golden-multiturn",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "a"
+  },
+  {
+   "role": "assistant",
+   "content": "b"
+  },
+  {
+   "role": "user",
+   "content": "c"
+  },
+  {
+   "role": "assistant",
+   "content": "d"
+  },
+  {
+   "role": "user",
+   "content": "e"
+  }
+ ],
+ "add_generation_prompt": true
+}

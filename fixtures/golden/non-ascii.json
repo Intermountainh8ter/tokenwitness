@@ -1,0 +1,11 @@
+{
+ "name": "golden-non-ascii",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "naïve café 日本語 🙂"
+  }
+ ],
+ "add_generation_prompt": true
+}
