@@ -1,0 +1,99 @@
+{
+  "fixtures": {
+    "golden_match_fraction": 0.625,
+    "n": 8,
+    "n_match": 5,
+    "per_fixture": [
+      {
+        "bos_count": 0,
+        "first_diff": 17,
+        "fixture": "idiom-items",
+        "len_golden": 36,
+        "len_render": 36,
+        "match": false,
+        "sha_render": "23cf3aefdeb47cb3e79e67f636aa728ce68bb1418df09d73d4357baa6ee0d081"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": 21,
+        "fixture": "idiom-listrepr",
+        "len_golden": 48,
+        "len_render": 48,
+        "match": false,
+        "sha_render": "229defe3408b2ffdd3e0ed646cd62159ec8fa56ff44612208e048031a6661fb3"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "idiom-namespace",
+        "len_golden": 29,
+        "len_render": 29,
+        "match": true,
+        "sha_render": "f5014cefeef3dc16458f282439d64d3615036cdcccfd195d900a23af8a4d6b8f"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "idiom-negslice",
+        "len_golden": 31,
+        "len_render": 31,
+        "match": true,
+        "sha_render": "e0d1c8c329351a10e7478e91d8aaea62947cae24291fc9fd86ba38dbd914e486"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "idiom-split",
+        "len_golden": 33,
+        "len_render": 33,
+        "match": true,
+        "sha_render": "7e1a3bd5061c193d7e31635b4532094afde22ae3f866b61fe8043ac32a7381f8"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "idiom-strip",
+        "len_golden": 36,
+        "len_render": 36,
+        "match": true,
+        "sha_render": "2a0d4a462aba3c8afa74aa318c94556f39af6e137fbe0408506dc1412eec4770"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "idiom-title",
+        "len_golden": 39,
+        "len_render": 39,
+        "match": true,
+        "sha_render": "f2e28fa64956db74296df898a4cb9996255cdfd5a0dacac38b37f01af013fb39"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": 20,
+        "fixture": "idiom-tojson",
+        "len_golden": 73,
+        "len_render": 67,
+        "match": false,
+        "sha_render": "e8a0e215ba03c883967c4e35f5227e35a01ec0a9ca80aacebb6448cbe4274666"
+      }
+    ]
+  },
+  "goldens_sha256": "737591080d2cacdea0966fca090e6b97a57482432bdb231c1f27dd842395825e",
+  "provenance": {
+    "command": "target/release/tokenwitness golden --template templates/pyidioms.jinja --fixtures fixtures/idioms --goldens fixtures/idioms/goldens.json --out results/1185-minijinja-idioms.json",
+    "data_sources": [
+      {
+        "license": "Apache-2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+      }
+    ],
+    "hardware": "cpu, in-process minijinja 2 render, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T14:43:26Z",
+    "wall_s": 0.000742741
+  },
+  "template_sha256": "245513fbea184cfac4b153a0aaf264164d70842c6631ad0851ba60f542d16530",
+  "tool": "tokenwitness 0.0.1"
+}

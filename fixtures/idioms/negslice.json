@@ -1,0 +1,11 @@
+{
+ "name": "idiom-negslice",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "negslice"
+  }
+ ],
+ "add_generation_prompt": false
+}

@@ -1,0 +1,23 @@
+{%- for m in messages -%}
+{{- '<|im_start|>' + m.role + '\n' -}}
+{%- if m.content == 'tojson' -%}
+{{- {"name": "café", "tags": ["a", "b"], "n": 1}|tojson -}}
+{%- elif m.content == 'strip' -%}
+{{- '[' + "  padded \n".strip() + ']' -}}
+{%- elif m.content == 'split' -%}
+{{- "a b  c".split()|join("|") -}}
+{%- elif m.content == 'namespace' -%}
+{%- set ns = namespace(t=0) -%}
+{%- for i in [1, 2, 3] -%}{%- set ns.t = ns.t + i -%}{%- endfor -%}
+{{- ns.t -}}
+{%- elif m.content == 'negslice' -%}
+{{- "abcdef"[-3:] -}}
+{%- elif m.content == 'items' -%}
+{%- for k, v in {"b": 1, "a": 2}.items() -%}{{- k }}={{ v }};{%- endfor -%}
+{%- elif m.content == 'title' -%}
+{{- "hello wORLD".title() -}}
+{%- elif m.content == 'listrepr' -%}
+{{- [1, "a", none, true] -}}
+{%- endif -%}
+{{- '<|im_end|>\n' -}}
+{%- endfor -%}

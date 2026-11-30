@@ -1,0 +1,11 @@
+{
+ "name": "idiom-listrepr",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "listrepr"
+  }
+ ],
+ "add_generation_prompt": false
+}

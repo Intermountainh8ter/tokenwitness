@@ -1,0 +1,10 @@
+{
+ "idiom-tojson": "<|im_start|>user\n{\"name\": \"café\", \"tags\": [\"a\", \"b\"], \"n\": 1}<|im_end|>\n",
+ "idiom-strip": "<|im_start|>user\n[padded]<|im_end|>\n",
+ "idiom-split": "<|im_start|>user\na|b|c<|im_end|>\n",
+ "idiom-namespace": "<|im_start|>user\n6<|im_end|>\n",
+ "idiom-negslice": "<|im_start|>user\ndef<|im_end|>\n",
+ "idiom-items": "<|im_start|>user\nb=1;a=2;<|im_end|>\n",
+ "idiom-title": "<|im_start|>user\nHello World<|im_end|>\n",
+ "idiom-listrepr": "<|im_start|>user\n[1, 'a', None, True]<|im_end|>\n"
+}

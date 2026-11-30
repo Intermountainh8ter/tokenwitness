@@ -7,3 +7,13 @@ Metric: `/fixtures/golden_match_fraction` in `results/1184-minijinja-golden.json
 Falsifier: a fraction of 1.0 (no engine-level difference found on any fixture) or below 0.75.
 
 Note: messages carry only role and content, so tool-call arguments enter as literal text and are not serialised by the engine; this limits what a miss can show.
+
+## 2026-11-30T14:43:26Z idioms proposal:a8b028f2c4ecbbcef653e924d937e5b8a882921a63534bcf0d4e907e997c727e
+
+Hypothesis: with the committed template `templates/pyidioms.jinja` and eight fixtures in `fixtures/idioms` (one Python-Jinja idiom each: tojson, strip, split, namespace, negative slice, dict items order, title, list repr), the in-process minijinja render (pycompat on) reproduces the Python-semantics golden strings in `fixtures/idioms/goldens.json` (written by hand before the run from CPython and HF tojson behaviour) on at most 6 of 8 fixtures. Iteration 1184's plain template matched 8 of 8, so any miss comes from engine idioms.
+
+Metric: `/fixtures/golden_match_fraction` in `results/1185-minijinja-idioms.json`. Expected: at most 0.75, range 0.25 to 0.75.
+
+Falsifier: a fraction of 0.875 or 1.0.
+
+Note: goldens assume HF's tojson (ensure_ascii=False, default separators); a different Python tojson would change the tojson golden.
