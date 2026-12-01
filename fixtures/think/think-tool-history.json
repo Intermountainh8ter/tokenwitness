@@ -1,0 +1,27 @@
+{
+ "name": "think-tool-history",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "weather?"
+  },
+  {
+   "role": "assistant",
+   "content": "<think>\nneed tool\n</think>\n\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>"
+  },
+  {
+   "role": "user",
+   "content": "<tool_response>\n{\"t\": 21}\n</tool_response>"
+  },
+  {
+   "role": "assistant",
+   "content": "It is 21 C."
+  },
+  {
+   "role": "user",
+   "content": "thanks"
+  }
+ ],
+ "add_generation_prompt": false
+}

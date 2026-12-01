@@ -17,3 +17,13 @@ Metric: `/fixtures/golden_match_fraction` in `results/1185-minijinja-idioms.json
 Falsifier: a fraction of 0.875 or 1.0.
 
 Note: goldens assume HF's tojson (ensure_ascii=False, default separators); a different Python tojson would change the tojson golden.
+
+## 2026-12-01T18:45:34Z think-history proposal:685736df8c7adcf1acdfd409149de4cfa335f685ab1eb536f840c75448d706ca
+
+Hypothesis: with the committed template `templates/qwen3-think.jinja` (assistant turns before the last user message are rewritten by splitting on the closing think tag, taking the last part and stripping leading newlines; later assistant turns pass through unchanged), the in-process minijinja render (pycompat on) reproduces hand-written golden strings in `fixtures/think/goldens.json` (written from CPython str semantics before the run) on at least 7 of 8 think-block fixtures in `fixtures/think`. Tool-history fixtures carry tool calls as literal text only.
+
+Metric: `/fixtures/golden_match_fraction` in `results/1412-think-history.json`. Expected: at least 0.875, range 0.875 to 1.0.
+
+Falsifier: a fraction below 0.875, i.e. two or more fixtures where the engine bytes differ from the goldens.
+
+Note: messages carry only role and content, so this does not exercise tool-call serialisation by the engine.

@@ -1,0 +1,99 @@
+{
+  "fixtures": {
+    "golden_match_fraction": 1.0,
+    "n": 8,
+    "n_match": 8,
+    "per_fixture": [
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "think-double-close",
+        "len_golden": 92,
+        "len_render": 92,
+        "match": true,
+        "sha_render": "63f156a7f06739c59c8482aa5891058c5745bd6032bfcf29ae34c1914e92b5f7"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "think-empty",
+        "len_golden": 101,
+        "len_render": 101,
+        "match": true,
+        "sha_render": "676229fc538a4d09fadb3644c461e2027fc6b0df902ac83c0c99cea143503d8e"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "think-last-kept",
+        "len_golden": 83,
+        "len_render": 83,
+        "match": true,
+        "sha_render": "39f82286e531c0bee6554c86fd063dfb01960b061d5127f27335a4c62c508e39"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "think-multiturn",
+        "len_golden": 155,
+        "len_render": 155,
+        "match": true,
+        "sha_render": "8c94f05c41324686b5bd343b5d4b393ba8c1f8955b4c60d73450035d30137634"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "think-nonascii",
+        "len_golden": 109,
+        "len_render": 109,
+        "match": true,
+        "sha_render": "1db2c05ef1b7b530b702164761011a3cc303c0092e4c1fe63b50835ff4d49a88"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "think-populated",
+        "len_golden": 100,
+        "len_render": 100,
+        "match": true,
+        "sha_render": "4dea8885252a1752631816ce16b9f6caa36c5c3c916ce73c496a56e62671ceed"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "think-tool-history",
+        "len_golden": 297,
+        "len_render": 297,
+        "match": true,
+        "sha_render": "e5cc4b4ad9e3e8fe7c69668bb7375d2c0fcdec7d2feaaf49baa550a27c1d39ca"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "think-unclosed",
+        "len_golden": 118,
+        "len_render": 118,
+        "match": true,
+        "sha_render": "38967853a7186e7d5811ae844c429ba18c021b9363610ce911abcc5745446ae7"
+      }
+    ]
+  },
+  "goldens_sha256": "2d755d939a484eb476d7f78d8414701c5d50e7f87f2d72721ccea0dc0312e1d4",
+  "provenance": {
+    "command": "target/debug/tokenwitness golden --template templates/qwen3-think.jinja --fixtures fixtures/think --goldens fixtures/think/goldens.json --out results/1412-think-history.json",
+    "data_sources": [
+      {
+        "license": "Apache-2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+      }
+    ],
+    "hardware": "cpu, in-process minijinja 2 render, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T18:45:44Z",
+    "wall_s": 0.007155588
+  },
+  "template_sha256": "b5dae8ac7ffc391e7d894268a61dece8693fd399cfa683c1c5b3247e3d2db4ce",
+  "tool": "tokenwitness 0.0.1"
+}

@@ -1,0 +1,19 @@
+{
+ "name": "think-empty",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "hi"
+  },
+  {
+   "role": "assistant",
+   "content": "<think>\n\n</think>\n\nhello"
+  },
+  {
+   "role": "user",
+   "content": "again"
+  }
+ ],
+ "add_generation_prompt": false
+}

@@ -187,4 +187,14 @@ mod tests {
         let c = capture_minijinja(&p, &dir.join("templates/chatml-tools.jinja")).unwrap();
         assert_eq!(c.rendering.bytes, b"<s><|im_start|>user\nhi<|im_end|>\n");
     }
+
+    #[test]
+    fn think_template_strips_history_think_but_keeps_last_turn() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let m = |r: &str, c: &str| crate::Message { role: r.into(), content: c.into() };
+        let p = Prompt { name: "t".into(), model: "m".into(), messages: vec![m("user", "a"), m("assistant", "<think>\nx\n</think>\n\nb"), m("user", "c"), m("assistant", "<think>\ny\n</think>\n\nd")], add_generation_prompt: false };
+        let c = capture_minijinja(&p, &dir.join("templates/qwen3-think.jinja")).unwrap();
+        let want = "<|im_start|>user\na<|im_end|>\n<|im_start|>assistant\nb<|im_end|>\n<|im_start|>user\nc<|im_end|>\n<|im_start|>assistant\n<think>\ny\n</think>\n\nd<|im_end|>\n";
+        assert_eq!(String::from_utf8(c.rendering.bytes).unwrap(), want);
+    }
 }

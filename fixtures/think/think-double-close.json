@@ -1,0 +1,19 @@
+{
+ "name": "think-double-close",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "a"
+  },
+  {
+   "role": "assistant",
+   "content": "<think>\nx</think>\ny</think>\n\nz"
+  },
+  {
+   "role": "user",
+   "content": "b"
+  }
+ ],
+ "add_generation_prompt": false
+}

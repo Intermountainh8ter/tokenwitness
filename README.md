@@ -105,3 +105,7 @@ MIT. See `LICENSE`.
 ## Python-idiom goldens (iteration 1185)
 
 `templates/pyidioms.jinja` with the eight fixtures in `fixtures/idioms` scores the in-process minijinja render against hand-written Python-semantics goldens: 5 of 8 match (`/fixtures/golden_match_fraction` = 0.625 in `results/1185-minijinja-idioms.json`). The misses are tojson separators, dict-literal `.items()` order and list repr; namespace, negative slice, split, strip and title match.
+
+## Think-history goldens (iteration 1412)
+
+Template `templates/qwen3-think.jinja` drops think blocks from assistant turns before the last user message; eight fixtures in `fixtures/think` are scored against hand-written goldens. Result: 8 of 8 fixtures match (`golden_match_fraction` 1.0 in `results/1412-think-history.json`). The pre-registered range was 0.875 to 1.0, so the hypothesis held. Tool calls in the tool-history fixture are literal text, so engine-level tool-call serialisation is not tested. Reproduce: `cargo run --locked -q -- golden --template templates/qwen3-think.jinja --fixtures fixtures/think --goldens fixtures/think/goldens.json --out results/1412-think-history.json`.

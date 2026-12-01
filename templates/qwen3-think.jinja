@@ -1,0 +1,11 @@
+{%- set ns = namespace(last=-1) -%}
+{%- for m in messages -%}
+{%- if m.role == 'user' -%}{%- set ns.last = loop.index0 -%}{%- endif -%}
+{%- endfor -%}
+{%- for m in messages -%}
+{%- set c = m.content -%}
+{%- if m.role == 'assistant' and loop.index0 < ns.last -%}
+{%- set c = c.split('</think>')[-1].lstrip('\n') -%}
+{%- endif -%}
+{{- '<|im_start|>' + m.role + '\n' + c + '<|im_end|>\n' -}}
+{%- endfor -%}

@@ -1,0 +1,10 @@
+{
+ "think-empty": "<|im_start|>user\nhi<|im_end|>\n<|im_start|>assistant\nhello<|im_end|>\n<|im_start|>user\nagain<|im_end|>\n",
+ "think-populated": "<|im_start|>user\nq1<|im_end|>\n<|im_start|>assistant\nanswer1<|im_end|>\n<|im_start|>user\nq2<|im_end|>\n",
+ "think-multiturn": "<|im_start|>user\na<|im_end|>\n<|im_start|>assistant\nb<|im_end|>\n<|im_start|>user\nc<|im_end|>\n<|im_start|>assistant\nd<|im_end|>\n<|im_start|>user\ne<|im_end|>\n",
+ "think-last-kept": "<|im_start|>user\na<|im_end|>\n<|im_start|>assistant\n<think>\nx\n</think>\n\nb<|im_end|>\n",
+ "think-tool-history": "<|im_start|>user\nweather?<|im_end|>\n<|im_start|>assistant\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n{\"t\": 21}\n</tool_response><|im_end|>\n<|im_start|>assistant\nIt is 21 C.<|im_end|>\n<|im_start|>user\nthanks<|im_end|>\n",
+ "think-unclosed": "<|im_start|>user\na<|im_end|>\n<|im_start|>assistant\n<think>\nnever closed\nanswer<|im_end|>\n<|im_start|>user\nb<|im_end|>\n",
+ "think-nonascii": "<|im_start|>user\n日本語?<|im_end|>\n<|im_start|>assistant\n  はい<|im_end|>\n<|im_start|>user\nok<|im_end|>\n",
+ "think-double-close": "<|im_start|>user\na<|im_end|>\n<|im_start|>assistant\nz<|im_end|>\n<|im_start|>user\nb<|im_end|>\n"
+}

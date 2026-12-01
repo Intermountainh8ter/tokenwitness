@@ -1,0 +1,27 @@
+{
+ "name": "think-multiturn",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "a"
+  },
+  {
+   "role": "assistant",
+   "content": "<think>\nx\n</think>\n\nb"
+  },
+  {
+   "role": "user",
+   "content": "c"
+  },
+  {
+   "role": "assistant",
+   "content": "<think>\ny\n</think>\n\nd"
+  },
+  {
+   "role": "user",
+   "content": "e"
+  }
+ ],
+ "add_generation_prompt": false
+}

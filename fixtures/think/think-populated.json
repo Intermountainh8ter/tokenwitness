@@ -1,0 +1,19 @@
+{
+ "name": "think-populated",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "q1"
+  },
+  {
+   "role": "assistant",
+   "content": "<think>\nreason\n</think>\n\nanswer1"
+  },
+  {
+   "role": "user",
+   "content": "q2"
+  }
+ ],
+ "add_generation_prompt": false
+}
