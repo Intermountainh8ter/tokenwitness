@@ -1,0 +1,99 @@
+{
+  "fixtures": {
+    "golden_match_fraction": 1.0,
+    "n": 8,
+    "n_match": 8,
+    "per_fixture": [
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "toolhist-empty-tool",
+        "len_golden": 213,
+        "len_render": 213,
+        "match": true,
+        "sha_render": "60c57b818f4f02f3b43735fed531a5bafe19e34c772da674d50b7572f1d063c5"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "toolhist-multi-round",
+        "len_golden": 412,
+        "len_render": 412,
+        "match": true,
+        "sha_render": "d41f07b47d0423acd1607492aa35d590f265f031272ed1085dcde2835117a5a9"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "toolhist-nonascii-tool",
+        "len_golden": 259,
+        "len_render": 259,
+        "match": true,
+        "sha_render": "37a9e5f129af7ab902170e2dd7a49c707445880906b6c123d8bed9db2a7272bd"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "toolhist-parallel-replies",
+        "len_golden": 310,
+        "len_render": 310,
+        "match": true,
+        "sha_render": "f247d0bd94eca98971e677b33826dc044ec12b3a2e8339965390e3d4a7d09b0e"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "toolhist-single-call",
+        "len_golden": 257,
+        "len_render": 257,
+        "match": true,
+        "sha_render": "b86d6f2b38f9a903411004dc78205682d2b8d7ec1b43d5ce1bb93b5e7e3f2bbb"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "toolhist-three-consecutive",
+        "len_golden": 231,
+        "len_render": 231,
+        "match": true,
+        "sha_render": "d71207cb02c1be64c6807263994c42a6d8a9ed14b5bbb5d49f4dc46328dd5824"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "toolhist-tool-first",
+        "len_golden": 97,
+        "len_render": 97,
+        "match": true,
+        "sha_render": "d8c2a52902b25513d4dba13a52e8ed7cff11333a492844d609415396cd70995d"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "toolhist-tool-last",
+        "len_golden": 179,
+        "len_render": 179,
+        "match": true,
+        "sha_render": "06c99106eb35e93e7c97a3fae950127475e8e7ad379a773dea38b1128d411a22"
+      }
+    ]
+  },
+  "goldens_sha256": "d7731df0bb05e55a6fbb81684244143368e0d134be3c73b5f27ac5bc7b38a466",
+  "provenance": {
+    "command": "target/debug/tokenwitness golden --template templates/qwen3-toolhist.jinja --fixtures fixtures/toolhist --goldens fixtures/toolhist/goldens.json --out results/1413-toolhist-golden.json",
+    "data_sources": [
+      {
+        "license": "Apache-2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+      }
+    ],
+    "hardware": "cpu, in-process minijinja 2 render, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T18:49:32Z",
+    "wall_s": 0.006327793
+  },
+  "template_sha256": "0ddf7ca55171d90f78f6b818e7d1156295f91690633f5f0911883914e6b79109",
+  "tool": "tokenwitness 0.0.1"
+}

@@ -1,0 +1,19 @@
+{
+ "name": "toolhist-tool-last",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "x"
+  },
+  {
+   "role": "assistant",
+   "content": "<tool_call>\n{\"name\": \"f\", \"arguments\": {}}\n</tool_call>"
+  },
+  {
+   "role": "tool",
+   "content": "r"
+  }
+ ],
+ "add_generation_prompt": false
+}

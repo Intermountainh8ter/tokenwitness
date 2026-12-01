@@ -1,0 +1,27 @@
+{
+ "name": "toolhist-parallel-replies",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "both"
+  },
+  {
+   "role": "assistant",
+   "content": "<tool_call>\n{\"name\": \"f\", \"arguments\": {}}\n</tool_call>\n<tool_call>\n{\"name\": \"g\", \"arguments\": {}}\n</tool_call>"
+  },
+  {
+   "role": "tool",
+   "content": "A"
+  },
+  {
+   "role": "tool",
+   "content": "B"
+  },
+  {
+   "role": "assistant",
+   "content": "done"
+  }
+ ],
+ "add_generation_prompt": false
+}

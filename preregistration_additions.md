@@ -27,3 +27,13 @@ Metric: `/fixtures/golden_match_fraction` in `results/1412-think-history.json`. 
 Falsifier: a fraction below 0.875, i.e. two or more fixtures where the engine bytes differ from the goldens.
 
 Note: messages carry only role and content, so this does not exercise tool-call serialisation by the engine.
+
+## 2026-12-01T18:49:29Z toolhist-golden proposal:882a118b941168bf0013cb7a1955a9031ce078cf66113aebc86ce7e56b785a97
+
+Hypothesis: with the new committed template `templates/qwen3-toolhist.jinja` (consecutive tool-role messages are merged into one user turn, each wrapped in tool_response tags, using loop.previtem and loop.nextitem; assistant content holding a tool-call literal passes through unchanged) and eight fixtures in `fixtures/toolhist` (single call, parallel replies, three consecutive tool replies, tool reply last, tool reply first, empty tool content, non-ASCII tool content, multi-round calls), the in-process minijinja render (pycompat on) reproduces the hand-written goldens in `fixtures/toolhist/goldens.json` (written from the template rule before the run) on at least 7 of 8 fixtures.
+
+Metric: `/fixtures/golden_match_fraction` in `results/1413-toolhist-golden.json`. Expected: at least 0.875, range 0.875 to 1.0.
+
+Falsifier: a fraction below 0.875, i.e. two or more fixtures where the engine bytes differ from the goldens.
+
+Note: messages carry only role and content, so tool-call arguments enter as literal text and are not serialised by the engine.

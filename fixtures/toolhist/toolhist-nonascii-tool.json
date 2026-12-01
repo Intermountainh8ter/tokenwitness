@@ -1,0 +1,23 @@
+{
+ "name": "toolhist-nonascii-tool",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "天気?"
+  },
+  {
+   "role": "assistant",
+   "content": "<tool_call>\n{\"name\": \"f\", \"arguments\": {\"city\": \"東京\"}}\n</tool_call>"
+  },
+  {
+   "role": "tool",
+   "content": "{\"天気\": \"晴れ\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "晴れ"
+  }
+ ],
+ "add_generation_prompt": false
+}

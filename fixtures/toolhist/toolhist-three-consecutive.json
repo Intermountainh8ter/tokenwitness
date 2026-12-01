@@ -1,0 +1,31 @@
+{
+ "name": "toolhist-three-consecutive",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "x"
+  },
+  {
+   "role": "assistant",
+   "content": "calls"
+  },
+  {
+   "role": "tool",
+   "content": "1"
+  },
+  {
+   "role": "tool",
+   "content": "2"
+  },
+  {
+   "role": "tool",
+   "content": "3"
+  },
+  {
+   "role": "user",
+   "content": "next"
+  }
+ ],
+ "add_generation_prompt": false
+}

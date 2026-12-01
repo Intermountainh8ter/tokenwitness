@@ -1,0 +1,35 @@
+{
+ "name": "toolhist-multi-round",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "go"
+  },
+  {
+   "role": "assistant",
+   "content": "<tool_call>\n{\"name\": \"a\", \"arguments\": {}}\n</tool_call>"
+  },
+  {
+   "role": "tool",
+   "content": "ra"
+  },
+  {
+   "role": "assistant",
+   "content": "<tool_call>\n{\"name\": \"b\", \"arguments\": {\"k\": 1}}\n</tool_call>"
+  },
+  {
+   "role": "tool",
+   "content": "rb1"
+  },
+  {
+   "role": "tool",
+   "content": "rb2"
+  },
+  {
+   "role": "assistant",
+   "content": "end"
+  }
+ ],
+ "add_generation_prompt": false
+}

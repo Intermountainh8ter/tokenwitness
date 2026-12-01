@@ -197,4 +197,14 @@ mod tests {
         let want = "<|im_start|>user\na<|im_end|>\n<|im_start|>assistant\nb<|im_end|>\n<|im_start|>user\nc<|im_end|>\n<|im_start|>assistant\n<think>\ny\n</think>\n\nd<|im_end|>\n";
         assert_eq!(String::from_utf8(c.rendering.bytes).unwrap(), want);
     }
+
+    #[test]
+    fn toolhist_template_merges_consecutive_tool_replies() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let m = |r: &str, c: &str| crate::Message { role: r.into(), content: c.into() };
+        let p = Prompt { name: "t".into(), model: "m".into(), messages: vec![m("user", "a"), m("tool", "1"), m("tool", "2"), m("user", "b")], add_generation_prompt: false };
+        let c = capture_minijinja(&p, &dir.join("templates/qwen3-toolhist.jinja")).unwrap();
+        let want = "<|im_start|>user\na<|im_end|>\n<|im_start|>user\n<tool_response>\n1\n</tool_response>\n<tool_response>\n2\n</tool_response><|im_end|>\n<|im_start|>user\nb<|im_end|>\n";
+        assert_eq!(String::from_utf8(c.rendering.bytes).unwrap(), want);
+    }
 }
