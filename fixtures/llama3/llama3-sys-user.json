@@ -1,0 +1,15 @@
+{
+ "name": "llama3-sys-user",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "system",
+   "content": "Be brief."
+  },
+  {
+   "role": "user",
+   "content": "hi"
+  }
+ ],
+ "add_generation_prompt": false
+}

@@ -1,0 +1,10 @@
+{
+ "llama3-sys-user": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nBe brief.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nhi<|eot_id|>",
+ "llama3-no-system": "<|begin_of_text|><|start_header_id|>user<|end_header_id|>\n\nhi<|eot_id|>",
+ "llama3-multi-turn": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nS<|eot_id|><|start_header_id|>user<|end_header_id|>\n\na<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nb<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nc<|eot_id|>",
+ "llama3-whitespace": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nS<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nhi there<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nok<|eot_id|>",
+ "llama3-empty": "<|begin_of_text|><|start_header_id|>user<|end_header_id|>\n\n<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nx<|eot_id|>",
+ "llama3-nonascii": "<|begin_of_text|><|start_header_id|>user<|end_header_id|>\n\nhéllo 世界 🙂<|eot_id|>",
+ "llama3-genprompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nS<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nq<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+ "llama3-system-only": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nOnly system.<|eot_id|>"
+}

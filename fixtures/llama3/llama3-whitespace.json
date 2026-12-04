@@ -1,0 +1,19 @@
+{
+ "name": "llama3-whitespace",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "system",
+   "content": "  S \n"
+  },
+  {
+   "role": "user",
+   "content": "\n\n hi there \t\n"
+  },
+  {
+   "role": "assistant",
+   "content": "  ok  "
+  }
+ ],
+ "add_generation_prompt": false
+}

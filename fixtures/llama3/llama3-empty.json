@@ -1,0 +1,15 @@
+{
+ "name": "llama3-empty",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": ""
+  },
+  {
+   "role": "assistant",
+   "content": "x"
+  }
+ ],
+ "add_generation_prompt": false
+}

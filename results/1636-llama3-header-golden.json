@@ -1,0 +1,99 @@
+{
+  "fixtures": {
+    "golden_match_fraction": 1.0,
+    "n": 8,
+    "n_match": 8,
+    "per_fixture": [
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "llama3-empty",
+        "len_golden": 127,
+        "len_render": 127,
+        "match": true,
+        "sha_render": "c2990d7bea639b703267cea40453826010588c39734e433e9f65a3afaf519a5b"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "llama3-genprompt",
+        "len_golden": 172,
+        "len_render": 172,
+        "match": true,
+        "sha_render": "8d78d6d3e58768c402e3d4987e43fbd3d0dc04ecb852561492f4911aba72e498"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "llama3-multi-turn",
+        "len_golden": 236,
+        "len_render": 236,
+        "match": true,
+        "sha_render": "833c086a62a7c2726d46a6b95649c4a5abda4fbbea3aff30557d6c2928b64f8a"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "llama3-no-system",
+        "len_golden": 71,
+        "len_render": 71,
+        "match": true,
+        "sha_render": "577e042e2b3a1af0af3e5229f5a067eb6421e8afa782f2380e28773b1333c607"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "llama3-nonascii",
+        "len_golden": 87,
+        "len_render": 87,
+        "match": true,
+        "sha_render": "104cf622289bc12e42286e3a2a499652a6ea2b3368c34b5c7459ed510be23559"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "llama3-sys-user",
+        "len_golden": 134,
+        "len_render": 134,
+        "match": true,
+        "sha_render": "544d28181571d2b7f77f4b2b0c9d5fb72338a17dc7ce8099c50af4a4f40eff47"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "llama3-system-only",
+        "len_golden": 83,
+        "len_render": 83,
+        "match": true,
+        "sha_render": "3f7cb0ab15462bd7a0a8fd8fb14674604bfdecbee47e9ac1b099736d023dd17a"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "llama3-whitespace",
+        "len_golden": 191,
+        "len_render": 191,
+        "match": true,
+        "sha_render": "84b40497b17f73a45d2a8b73ae62a2886cf76fc17cda6001e939e2cba1c90378"
+      }
+    ]
+  },
+  "goldens_sha256": "1b07a7f738d5c09a9e3d16891ce4b6e4410fd9912954e3de60e89e599051324b",
+  "provenance": {
+    "command": "target/debug/tokenwitness golden --template templates/llama3-header.jinja --fixtures fixtures/llama3 --goldens fixtures/llama3/goldens.json --out results/1636-llama3-header-golden.json",
+    "data_sources": [
+      {
+        "license": "Apache-2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+      }
+    ],
+    "hardware": "cpu, in-process minijinja 2 render, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T08:32:41Z",
+    "wall_s": 0.006974209
+  },
+  "template_sha256": "17e2046b4a0ad94cbad6750bb213c6b019f3aaf7ceb569f9b943e5a9beadda16",
+  "tool": "tokenwitness 0.0.1"
+}

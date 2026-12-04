@@ -113,3 +113,7 @@ Template `templates/qwen3-think.jinja` drops think blocks from assistant turns b
 ## Tool-history golden check (iteration 1413)
 
 `templates/qwen3-toolhist.jinja` merges consecutive tool-role messages into one user turn. With eight fixtures in `fixtures/toolhist`, the minijinja render matched the hand-written goldens on 8 of 8 fixtures (`/fixtures/golden_match_fraction` = 1.0 in `results/1413-toolhist-golden.json`). Tool calls are literal text in message content, so the engine does not serialise them.
+
+## Llama-3-style header template (iteration 1636)
+
+With `templates/llama3-header.jinja` and the eight fixtures in `fixtures/llama3`, the in-process minijinja render matched the hand-written goldens on 8 of 8 fixtures (golden_match_fraction 1.0, `results/1636-llama3-header-golden.json`). The goldens were written from the template rule before the run; this checks the engine, not a real Llama checkpoint's template.

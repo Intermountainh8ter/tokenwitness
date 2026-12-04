@@ -37,3 +37,13 @@ Metric: `/fixtures/golden_match_fraction` in `results/1413-toolhist-golden.json`
 Falsifier: a fraction below 0.875, i.e. two or more fixtures where the engine bytes differ from the goldens.
 
 Note: messages carry only role and content, so tool-call arguments enter as literal text and are not serialised by the engine.
+
+## 2026-12-04T08:32:30Z llama3-header-golden proposal:4c588a47d2d2ab8d49a7503b87abe980baf759b6b518c23976817b94baa8df11
+
+Hypothesis: with the new committed template `templates/llama3-header.jinja` (system message taken from messages[0] when its role is system, remaining turns taken by slice messages[1:], each content passed through trim, a single BOS prefix, and an assistant header appended only when add_generation_prompt is true) and eight new fixtures in `fixtures/llama3` (system plus user, no system, multi-turn, content with leading and trailing whitespace, empty content, non-ASCII content, generation prompt on, system-only), the in-process minijinja render (pycompat on) reproduces the hand-written goldens in `fixtures/llama3/goldens.json` (written from the template rule and CPython str.strip semantics before the run) on at least 7 of 8 fixtures.
+
+Metric: `/fixtures/golden_match_fraction` in `results/1636-llama3-header-golden.json`. Expected: at least 0.875, range 0.875 to 1.0.
+
+Falsifier: a fraction below 0.875, i.e. two or more fixtures where the engine bytes differ from the goldens.
+
+Note: messages carry only role and content, so the template does not exercise tool-call serialisation. Goldens are literal strings written without running the engine.

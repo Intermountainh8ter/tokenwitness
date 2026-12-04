@@ -207,4 +207,14 @@ mod tests {
         let want = "<|im_start|>user\na<|im_end|>\n<|im_start|>user\n<tool_response>\n1\n</tool_response>\n<tool_response>\n2\n</tool_response><|im_end|>\n<|im_start|>user\nb<|im_end|>\n";
         assert_eq!(String::from_utf8(c.rendering.bytes).unwrap(), want);
     }
+
+    #[test]
+    fn llama3_template_slices_system_and_trims_content() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let m = |r: &str, c: &str| crate::Message { role: r.into(), content: c.into() };
+        let p = Prompt { name: "t".into(), model: "m".into(), messages: vec![m("system", " S\n"), m("user", "\nq ")], add_generation_prompt: true };
+        let c = capture_minijinja(&p, &dir.join("templates/llama3-header.jinja")).unwrap();
+        let want = "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nS<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nq<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n";
+        assert_eq!(String::from_utf8(c.rendering.bytes).unwrap(), want);
+    }
 }
