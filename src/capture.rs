@@ -217,4 +217,14 @@ mod tests {
         let want = "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nS<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nq<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n";
         assert_eq!(String::from_utf8(c.rendering.bytes).unwrap(), want);
     }
+
+    #[test]
+    fn gemma_fold_template_folds_system_and_flags_role_order() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let m = |r: &str, c: &str| crate::Message { role: r.into(), content: c.into() };
+        let p = Prompt { name: "t".into(), model: "m".into(), messages: vec![m("system", " S\n"), m("user", "a"), m("user", "b")], add_generation_prompt: true };
+        let c = capture_minijinja(&p, &dir.join("templates/gemma-fold.jinja")).unwrap();
+        let want = "<bos><start_of_turn>user\nS\n\na<end_of_turn>\n[[ROLE_ORDER_ERROR]]<start_of_turn>user\nb<end_of_turn>\n<start_of_turn>model\n";
+        assert_eq!(String::from_utf8(c.rendering.bytes).unwrap(), want);
+    }
 }

@@ -117,3 +117,7 @@ Template `templates/qwen3-think.jinja` drops think blocks from assistant turns b
 ## Llama-3-style header template (iteration 1636)
 
 With `templates/llama3-header.jinja` and the eight fixtures in `fixtures/llama3`, the in-process minijinja render matched the hand-written goldens on 8 of 8 fixtures (golden_match_fraction 1.0, `results/1636-llama3-header-golden.json`). The goldens were written from the template rule before the run; this checks the engine, not a real Llama checkpoint's template.
+
+## Gemma-style fold-system template (iteration 1680)
+
+With `templates/gemma-fold.jinja` (system message folded into the first user turn, assistant renamed to model, a loop.index0 parity check that emits a literal marker for out-of-order roles) and the eight fixtures in `fixtures/gemmafold`, the in-process minijinja render matched the hand-written goldens on 8 of 8 fixtures (`/fixtures/golden_match_fraction` = 1.0 in `results/1680-gemma-fold-golden.json`). The pre-registered range was 0.875 to 1.0, so the hypothesis held. The goldens were written from the template rule before the run; this checks the engine, not a real Gemma checkpoint's template. Reproduce: `cargo run --locked -q -- golden --template templates/gemma-fold.jinja --fixtures fixtures/gemmafold --goldens fixtures/gemmafold/goldens.json --out results/1680-gemma-fold-golden.json`.

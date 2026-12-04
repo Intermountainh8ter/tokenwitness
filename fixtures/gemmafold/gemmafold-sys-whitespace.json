@@ -1,0 +1,15 @@
+{
+ "name": "gemmafold-sys-whitespace",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "system",
+   "content": "  S \n"
+  },
+  {
+   "role": "user",
+   "content": "\n hi \t"
+  }
+ ],
+ "add_generation_prompt": false
+}

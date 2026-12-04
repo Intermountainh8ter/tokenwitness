@@ -47,3 +47,13 @@ Metric: `/fixtures/golden_match_fraction` in `results/1636-llama3-header-golden.
 Falsifier: a fraction below 0.875, i.e. two or more fixtures where the engine bytes differ from the goldens.
 
 Note: messages carry only role and content, so the template does not exercise tool-call serialisation. Goldens are literal strings written without running the engine.
+
+## 2026-12-04T12:01:48Z gemma-fold-golden proposal:e8b2fb1cf46dae188ec535d662a49fcf553b2cf0cf933b65b678312026f025a4
+
+Hypothesis: with the new committed template `templates/gemma-fold.jinja` (assistant role renamed to model, a leading system message folded into the first user turn after trim and a blank line, a turn-parity check built from loop.index0 modulo 2 that emits a literal marker for out-of-order roles, and a single BOS prefix) and eight new fixtures in `fixtures/gemmafold` (system plus user, no system, multi-turn, system with surrounding whitespace, non-alternating roles, two consecutive user turns, non-ASCII, generation prompt on), the in-process minijinja render (pycompat on) reproduces the hand-written goldens in `fixtures/gemmafold/goldens.json` (written from the template rule before the run) on at least 7 of 8 fixtures.
+
+Metric: `/fixtures/golden_match_fraction` in `results/1680-gemma-fold-golden.json`. Expected: at least 0.875, range 0.875 to 1.0.
+
+Falsifier: a fraction below 0.875, i.e. two or more fixtures where the engine bytes differ from the goldens.
+
+Note: messages carry only role and content, so the template does not exercise tool-call serialisation. Goldens are literal strings written without running the engine.

@@ -1,0 +1,11 @@
+{
+ "name": "gemmafold-no-system",
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "messages": [
+  {
+   "role": "user",
+   "content": "hi"
+  }
+ ],
+ "add_generation_prompt": false
+}

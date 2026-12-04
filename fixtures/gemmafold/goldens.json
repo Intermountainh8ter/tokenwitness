@@ -1,0 +1,10 @@
+{
+ "gemmafold-sys-user": "<bos><start_of_turn>user\nBe brief.\n\nhi<end_of_turn>\n",
+ "gemmafold-no-system": "<bos><start_of_turn>user\nhi<end_of_turn>\n",
+ "gemmafold-multi-turn": "<bos><start_of_turn>user\nS\n\na<end_of_turn>\n<start_of_turn>model\nb<end_of_turn>\n<start_of_turn>user\nc<end_of_turn>\n",
+ "gemmafold-sys-whitespace": "<bos><start_of_turn>user\nS\n\nhi<end_of_turn>\n",
+ "gemmafold-non-alternating": "<bos><start_of_turn>user\na<end_of_turn>\n[[ROLE_ORDER_ERROR]]<start_of_turn>user\nb<end_of_turn>\n",
+ "gemmafold-assistant-first": "<bos>[[ROLE_ORDER_ERROR]]<start_of_turn>model\na<end_of_turn>\n[[ROLE_ORDER_ERROR]]<start_of_turn>user\nb<end_of_turn>\n",
+ "gemmafold-nonascii": "<bos><start_of_turn>user\nhéllo 世界 🙂<end_of_turn>\n",
+ "gemmafold-genprompt": "<bos><start_of_turn>user\nS\n\nq<end_of_turn>\n<start_of_turn>model\n"
+}

@@ -1,0 +1,99 @@
+{
+  "fixtures": {
+    "golden_match_fraction": 1.0,
+    "n": 8,
+    "n_match": 8,
+    "per_fixture": [
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "gemmafold-assistant-first",
+        "len_golden": 116,
+        "len_render": 116,
+        "match": true,
+        "sha_render": "7a272c9aa5fe3b3ae8f31fd7c64ff61f504688aff7e0e418b17ff9e1b1866002"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "gemmafold-genprompt",
+        "len_golden": 64,
+        "len_render": 64,
+        "match": true,
+        "sha_render": "66606c94be9927922f1cc39cf050592e53131e5d6103862f7fbcc9851535b90d"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "gemmafold-multi-turn",
+        "len_golden": 114,
+        "len_render": 114,
+        "match": true,
+        "sha_render": "6f84ed9f0d7bb89c99301d41a6ce5075a4b441346397f88ebf59e0fd2f4934d0"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "gemmafold-no-system",
+        "len_golden": 41,
+        "len_render": 41,
+        "match": true,
+        "sha_render": "c1862c6b7c15c3073f094e3e4c05d3a218ecacaf88d0083e90ea6bded458e2c5"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "gemmafold-non-alternating",
+        "len_golden": 95,
+        "len_render": 95,
+        "match": true,
+        "sha_render": "198383d3f559633642acb0844344c2c091acdc3b1738a71c11923e0bd797ef81"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "gemmafold-nonascii",
+        "len_golden": 57,
+        "len_render": 57,
+        "match": true,
+        "sha_render": "09c8cd9cef3e133d20dbe1e32b901efcc5b2f106ea6a30109b6f7fd0c99cfd03"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "gemmafold-sys-user",
+        "len_golden": 52,
+        "len_render": 52,
+        "match": true,
+        "sha_render": "5659423e4af5911dc55037b3e2a8c74bc8619b01b18ad93107f4b61b22919b14"
+      },
+      {
+        "bos_count": 0,
+        "first_diff": null,
+        "fixture": "gemmafold-sys-whitespace",
+        "len_golden": 44,
+        "len_render": 44,
+        "match": true,
+        "sha_render": "0eef3b48a37d2da13f2992b97e1da5616490153525552355e258760f74410a35"
+      }
+    ]
+  },
+  "goldens_sha256": "ee834cf33b85591cd2fc966ca2e5eb99a9b75830b9f3d1f6153118ebfc7d33ac",
+  "provenance": {
+    "command": "target/debug/tokenwitness golden --template templates/gemma-fold.jinja --fixtures fixtures/gemmafold --goldens fixtures/gemmafold/goldens.json --out results/1680-gemma-fold-golden.json",
+    "data_sources": [
+      {
+        "license": "Apache-2.0",
+        "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+      }
+    ],
+    "hardware": "cpu, in-process minijinja 2 render, no GPU",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T12:01:55Z",
+    "wall_s": 0.003836265
+  },
+  "template_sha256": "e04d7a79f2659ae29a48380e247f6fe804c0fd2b191b42ffe2e92330df7d090e",
+  "tool": "tokenwitness 0.0.1"
+}
